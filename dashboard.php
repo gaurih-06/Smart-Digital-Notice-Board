@@ -27,7 +27,7 @@ $total_acks     = mysqli_fetch_assoc(mysqli_query($conn,
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Dashboard</title>
+  <title>Ye Mera Dashboard hai</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
