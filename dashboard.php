@@ -32,7 +32,7 @@ $total_acks     = mysqli_fetch_assoc(mysqli_query($conn,
 </head>
 <body>
 <div class="navbar">
-  <h2>📋 Admin Dashboard</h2>
+  <h2>📋 Ye mera Dashboard Hai</h2>
   <div class="nav-links">
     <a href="index.php">← Back to Board</a>
     <a href="audit.php">🔍 Audit Log</a>
