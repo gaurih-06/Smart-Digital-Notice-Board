@@ -27,12 +27,12 @@ $total_acks     = mysqli_fetch_assoc(mysqli_query($conn,
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Dashboard</title>
+  <title>Ye Mera Dashboard hai</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="navbar">
-  <h2>📋 Admin Dashboard</h2>
+  <h2>📋 Ye mera Dashboard Hai</h2>
   <div class="nav-links">
     <a href="index.php">← Back to Board</a>
     <a href="audit.php">🔍 Audit Log</a>
@@ -99,7 +99,7 @@ $total_acks     = mysqli_fetch_assoc(mysqli_query($conn,
             <?= strtoupper($row['priority']) ?>
           </span>
         </td>
-        <td><?= $row['ack_count'] ?></td>
+       <td><?= $row['ack_count'] ?></td>
         <td><?= $row['total_students'] ?></td>
         <td>
           <div style="display:flex;align-items:center;gap:10px">

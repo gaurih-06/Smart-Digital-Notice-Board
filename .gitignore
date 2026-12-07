@@ -5,3 +5,8 @@ db.php
 .DS_Store
 Thumbs.db
 *.log
+# Deployment temporary files
+.deploy.lock
+*.swp
+deploy.log
+db.php.backup
