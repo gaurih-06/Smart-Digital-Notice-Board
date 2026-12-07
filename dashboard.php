@@ -99,7 +99,7 @@ $total_acks     = mysqli_fetch_assoc(mysqli_query($conn,
             <?= strtoupper($row['priority']) ?>
           </span>
         </td>
-        <td><?= $row['ack_count'] ?></td>
+       <td><?= $row['ack_count'] ?></td>
         <td><?= $row['total_students'] ?></td>
         <td>
           <div style="display:flex;align-items:center;gap:10px">
