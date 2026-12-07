@@ -1,0 +1,48 @@
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+    }
+
+    stages {
+        stage('Info') {
+            steps {
+                echo "Building PHP project on branch: ${env.BRANCH_NAME}"
+            }
+        }
+
+        stage('SSH Connection') {
+            steps {
+                sh '''
+                    ssh -o StrictHostKeyChecking=no -i /var/lib/jenkins/.ssh/id_ed25519_app_deploy -p 101 vipul@160.187.87.43 "hostname && whoami"
+                '''
+            }
+        }
+
+        stage('Deploy') {
+            when {
+                anyOf {
+                    branch 'main'
+                    branch 'dev'
+                }
+            }
+            steps {
+                sh '''
+                    ssh -o StrictHostKeyChecking=no -i /var/lib/jenkins/.ssh/id_ed25519_app_deploy -p 101 vipul@160.187.87.43 "cd /var/www/php-project/<YOUR_PHP_FOLDER> && ./deploy.sh"
+                '''
+                // If there is NO deploy.sh, replace the command inside quotes with:
+                // cd /var/www/php-project/<YOUR_PHP_FOLDER> && git fetch origin && git checkout ${BRANCH_NAME} && git pull origin ${BRANCH_NAME}
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "PHP deployment succeeded on branch ${env.BRANCH_NAME}"
+        }
+        failure {
+            echo "PHP deployment failed on branch ${env.BRANCH_NAME}"
+        }
+    }
+}
